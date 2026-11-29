@@ -69,10 +69,10 @@ function CustomTooltip({
 }
 
 export function FairnessChart({ snapshots }: { snapshots: DriftSnapshot[] }) {
-  // Reverse the array at render time only (don't mutate source data) so axis reads left to right, oldest to newest
+  // Sort a copy for an ascending display without mutating the source snapshots.
   const chartData = useMemo(
     () =>
-      [...snapshots].reverse().map((s) => ({
+      [...snapshots].sort((a, b) => new Date(a.created_at).getTime() - new Date(b.created_at).getTime()).map((s) => ({
         date: new Date(s.created_at).toLocaleDateString("en-US", {
           month: "short",
           day: "numeric",
@@ -96,7 +96,7 @@ export function FairnessChart({ snapshots }: { snapshots: DriftSnapshot[] }) {
   return (
     <div className="w-full h-[320px]">
       <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={chartData} margin={{ top: 15, right: 75, left: -10, bottom: 15 }}>
+        <BarChart data={chartData} margin={{ top: 16, right: 56, left: 0, bottom: 16 }} barGap={6}>
           <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" vertical={false} />
           <XAxis
             dataKey="date"
@@ -119,29 +119,29 @@ export function FairnessChart({ snapshots }: { snapshots: DriftSnapshot[] }) {
             stroke="#ef4444"
             strokeDasharray="4 4"
             label={{
-              value: "Limit (0.10)",
-              position: "right",
+              value: "Threshold 0.10",
+              position: "insideTopRight",
               fontSize: 10,
               fill: "#ef4444",
             }}
           />
 
           {/* DPD Bar with base fill for legend + dynamic Red fill if above 0.10 limit */}
-          <Bar dataKey="DPD" name="Demographic Parity Diff" fill="#6366f1" radius={[4, 4, 0, 0]}>
+          <Bar dataKey="DPD" name="Demographic Parity Diff" fill="#2D60FF" radius={[8, 8, 0, 0]} barSize={14}>
             {chartData.map((entry, index) => (
               <Cell
                 key={`dpd-${index}`}
-                fill={entry.DPD > 0.1 ? "#ef4444" : "#6366f1"}
+                fill={entry.DPD > 0.1 ? "#ef4444" : "#2D60FF"}
               />
             ))}
           </Bar>
 
           {/* EOD Bar with base fill for legend + dynamic Red fill if above 0.10 limit */}
-          <Bar dataKey="EOD" name="Equalized Odds Diff" fill="#38bdf8" radius={[4, 4, 0, 0]}>
+          <Bar dataKey="EOD" name="Equalized Odds Diff" fill="#FFBB38" radius={[8, 8, 0, 0]} barSize={14}>
             {chartData.map((entry, index) => (
               <Cell
                 key={`eod-${index}`}
-                fill={entry.EOD > 0.1 ? "#ef4444" : "#38bdf8"}
+                fill={entry.EOD > 0.1 ? "#ef4444" : "#FFBB38"}
               />
             ))}
           </Bar>
