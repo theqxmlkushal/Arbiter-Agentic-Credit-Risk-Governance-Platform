@@ -10,12 +10,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      data-theme="dark"
+      data-theme="light"
       data-mode="telemetry"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
       <head>
+        {/* Inter font preconnect — loaded via CSS for offline-safe builds */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <script
           dangerouslySetInnerHTML={{
             __html: `

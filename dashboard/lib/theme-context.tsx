@@ -9,7 +9,7 @@ interface ThemeContextType {
   toggle: () => void;
 }
 
-const ThemeContext = createContext<ThemeContextType>({ theme: "dark", toggle: () => {} });
+const ThemeContext = createContext<ThemeContextType>({ theme: "light", toggle: () => {} });
 const THEME_KEY = "arbiter-theme";
 const THEME_CHANGE = "arbiter-theme-change";
 let sessionTheme: Theme | null = null;
@@ -22,7 +22,7 @@ function readTheme(): Theme {
   } catch {
     // localStorage unavailable
   }
-  return "dark";
+  return "light";
 }
 
 function subscribe(callback: () => void) {
@@ -40,7 +40,7 @@ function subscribe(callback: () => void) {
   };
 }
 
-const serverTheme = (): Theme => "dark";
+const serverTheme = (): Theme => "light";
 
 function toggle() {
   const nextTheme = readTheme() === "dark" ? "light" : "dark";
