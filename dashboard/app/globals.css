@@ -2,51 +2,51 @@
 
 /* ─── Light Theme ────────────────────────────────────────────── */
 :root {
-  --surface: #f8fafc;
+  --surface: #f5f7fa;
   --surface-raised: #ffffff;
-  --surface-overlay: #f1f5f9;
-  --surface-subtle: #f8fafc;
-  --accent: #4f46e5;
-  --accent-hover: #4338ca;
-  --accent-muted: #eef2ff;
-  --accent-ring: rgba(79, 70, 229, 0.25);
-  --border-color: #e2e8f0;
-  --border-strong: #cbd5e1;
-  --border-subtle: #f1f5f9;
-  --text-primary: #0f172a;
-  --text-secondary: #334155;
-  --text-muted: #64748b;
-  --color-success: #059669;
-  --color-success-bg: #ecfdf5;
-  --color-success-border: #a7f3d0;
-  --color-danger: #dc2626;
-  --color-danger-bg: #fef2f2;
-  --color-danger-border: #fecaca;
-  --color-warning: #d97706;
-  --color-warning-bg: #fffbeb;
-  --color-warning-border: #fde68a;
-  --color-info: #2563eb;
-  --color-info-bg: #eff6ff;
-  --color-info-border: #bfdbfe;
-  --glow-color: rgba(79, 70, 229, 0.12);
-  --card-bg: rgba(255, 255, 255, 0.9);
-  --card-border: #e2e8f0;
-  --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -2px rgba(0, 0, 0, 0.04);
-  --card-shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.06), 0 4px 6px -4px rgba(0, 0, 0, 0.03);
+  --surface-overlay: #f1f4f9;
+  --surface-subtle: #f5f7fa;
+  --accent: #2d60ff;
+  --accent-hover: #1f4fe0;
+  --accent-muted: #edf1ff;
+  --accent-ring: rgba(45, 96, 255, 0.24);
+  --border-color: #e6eff5;
+  --border-strong: #d5e1ec;
+  --border-subtle: #eef3f7;
+  --text-primary: #343c6a;
+  --text-secondary: #4b5786;
+  --text-muted: #718ebf;
+  --color-success: #16a34a;
+  --color-success-bg: #e7f8ee;
+  --color-success-border: #c9edd7;
+  --color-danger: #ff4b4a;
+  --color-danger-bg: #ffe6e6;
+  --color-danger-border: #ffd0d0;
+  --color-warning: #e89a00;
+  --color-warning-bg: #fff1d6;
+  --color-warning-border: #ffe2a0;
+  --color-info: #2d60ff;
+  --color-info-bg: #edf1ff;
+  --color-info-border: #d8e2ff;
+  --glow-color: rgba(45, 96, 255, 0.08);
+  --card-bg: #ffffff;
+  --card-border: #e6eff5;
+  --card-shadow: 0 1px 2px rgba(52, 60, 106, .04), 0 8px 24px rgba(52, 60, 106, .04);
+  --card-shadow-hover: 0 2px 4px rgba(52, 60, 106, .06), 0 12px 28px rgba(52, 60, 106, .08);
   --sidebar-bg: #ffffff;
-  --header-bg: rgba(255, 255, 255, 0.88);
-  --input-bg: #ffffff;
-  --badge-promote-bg: #ecfdf5;
-  --badge-promote-text: #065f46;
-  --badge-promote-border: #a7f3d0;
-  --badge-reject-bg: #fef2f2;
-  --badge-reject-text: #991b1b;
-  --badge-reject-border: #fecaca;
-  --badge-review-bg: #fffbeb;
-  --badge-review-text: #92400e;
-  --badge-review-border: #fde68a;
-  --chart-grid: #e2e8f0;
-  --chart-text: #64748b;
+  --header-bg: rgba(255, 255, 255, 0.92);
+  --input-bg: #f1f4f9;
+  --badge-promote-bg: #e7f8ee;
+  --badge-promote-text: #168c43;
+  --badge-promote-border: #c9edd7;
+  --badge-reject-bg: #ffe6e6;
+  --badge-reject-text: #d93636;
+  --badge-reject-border: #ffd0d0;
+  --badge-review-bg: #fff1d6;
+  --badge-review-text: #c27d00;
+  --badge-review-border: #ffe2a0;
+  --chart-grid: #e6eff5;
+  --chart-text: #718ebf;
   --skeleton-base: #e2e8f0;
   --skeleton-shine: #f1f5f9;
   --scrollbar-track: #f1f5f9;
@@ -59,20 +59,20 @@
 
 /* ─── Dark Theme ─────────────────────────────────────────────── */
 [data-theme="dark"] {
-  --surface: #07090e;
-  --surface-raised: #0f141f;
-  --surface-overlay: #172033;
-  --surface-subtle: #0b0f17;
-  --accent: #6366f1;
-  --accent-hover: #818cf8;
-  --accent-muted: rgba(99, 102, 241, 0.15);
-  --accent-ring: rgba(99, 102, 241, 0.35);
-  --border-color: #1e293b;
-  --border-strong: #334155;
-  --border-subtle: #141b2d;
-  --text-primary: #f8fafc;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
+  --surface: #0b1020;
+  --surface-raised: #121a2e;
+  --surface-overlay: #18223a;
+  --surface-subtle: #0b1020;
+  --accent: #5b84ff;
+  --accent-hover: #7c9cff;
+  --accent-muted: #1b2750;
+  --accent-ring: rgba(91, 132, 255, 0.35);
+  --border-color: #222d4a;
+  --border-strong: #35415f;
+  --border-subtle: #18223a;
+  --text-primary: #e8ecff;
+  --text-secondary: #c2cbe5;
+  --text-muted: #8fa0cc;
   --color-success: #10b981;
   --color-success-bg: rgba(16, 185, 129, 0.12);
   --color-success-border: rgba(16, 185, 129, 0.3);
@@ -86,13 +86,13 @@
   --color-info-bg: rgba(56, 189, 248, 0.12);
   --color-info-border: rgba(56, 189, 248, 0.3);
   --glow-color: rgba(99, 102, 241, 0.25);
-  --card-bg: rgba(15, 20, 31, 0.85);
-  --card-border: rgba(30, 41, 59, 0.85);
-  --card-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.45);
-  --card-shadow-hover: 0 12px 30px -4px rgba(0, 0, 0, 0.65), 0 0 20px -2px var(--glow-color);
-  --sidebar-bg: #090d16;
-  --header-bg: rgba(9, 13, 22, 0.85);
-  --input-bg: #0d121c;
+  --card-bg: #121a2e;
+  --card-border: #222d4a;
+  --card-shadow: 0 0 0 1px rgba(255,255,255,.03);
+  --card-shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.3);
+  --sidebar-bg: #121a2e;
+  --header-bg: rgba(18, 26, 46, .92);
+  --input-bg: #18223a;
   --badge-promote-bg: rgba(16, 185, 129, 0.14);
   --badge-promote-text: #34d399;
   --badge-promote-border: rgba(16, 185, 129, 0.35);
@@ -158,7 +158,7 @@ html {
 }
 
 body {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--font-inter, Inter), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   background: var(--surface);
   color: var(--text-primary);
   transition: background-color 0.18s ease, color 0.18s ease;
@@ -194,12 +194,21 @@ body {
   background: var(--card-bg);
   border: 1px solid var(--card-border);
   box-shadow: var(--card-shadow);
+  border-radius: 24px;
+  min-width: 0;
+  overflow: hidden;
   transition: box-shadow 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
 }
 
 .glass-card:hover {
   box-shadow: var(--card-shadow-hover);
+  transform: translateY(-2px);
 }
+
+.ui-section-title { color: var(--text-primary); font-size: 1.25rem; font-weight: 600; line-height: 1.75rem; }
+.ui-pill-button { border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); min-height: 36px; padding: 0 16px; transition: background-color .18s ease; }
+.ui-pill-button:hover { background: var(--accent-muted); }
+.tabular-nums { font-variant-numeric: tabular-nums; }
 
 /* ─── Subtle Ambient Background ──────────────────────────────── */
 .ambient-mesh {
