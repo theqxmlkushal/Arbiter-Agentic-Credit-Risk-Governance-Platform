@@ -5,7 +5,7 @@ import { ModelGrid } from "@/components/models/ModelGrid";
 import { MOCK_MODELS } from "@/lib/mock-data";
 import { useMode } from "@/lib/mode-context";
 import { Award, ShieldCheck } from "lucide-react";
-import { getMetricStatus, getStatusColor } from "@/lib/ui-helpers";
+import { getMetricStatus } from "@/lib/ui-helpers";
 
 export default function ModelsPage() {
   const { mode } = useMode();
@@ -58,122 +58,102 @@ export default function ModelsPage() {
         </div>
       </div>
 
-      {/* Champion Hero Card with p-6, rounded-2xl, green border, and clear hierarchy */}
+      {/* Champion Hero Card — gradient treatment matching reference design */}
       {production && (
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.18 }}
-          className="rounded-2xl border overflow-hidden glass-card p-6"
+          className="rounded-3xl overflow-hidden relative"
           style={{
-            background: "var(--card-bg)",
-            borderColor: "var(--color-success-border)",
-            boxShadow: "0 4px 24px -2px rgba(16, 185, 129, 0.15)",
+            background: "linear-gradient(135deg, #1a56db 0%, #2D60FF 40%, #539BFF 100%)",
+            minHeight: "220px",
+            boxShadow: "0 8px 32px rgba(45, 96, 255, 0.28)",
           }}
         >
-          <div className="space-y-6">
-            {/* Top row status */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          {/* Decorative chip shape top-right */}
+          <div
+            className="absolute top-0 right-0 w-40 h-40 opacity-10 pointer-events-none"
+            aria-hidden="true"
+            style={{
+              background: "radial-gradient(circle at 70% 30%, white 0%, transparent 70%)",
+            }}
+          />
+          <div
+            className="absolute top-6 right-6 w-14 h-10 rounded-lg opacity-20 pointer-events-none border-2 border-white"
+            aria-hidden="true"
+            style={{ background: "rgba(255,255,255,0.1)" }}
+          />
+
+          {/* Card Content */}
+          <div className="p-7 flex flex-col h-full" style={{ minHeight: "220px" }}>
+            {/* Top row: status label + run ID */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
               <div className="flex items-center gap-2.5">
                 <span className="relative flex h-2.5 w-2.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-300 opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400" />
                 </span>
-                <span
-                  className="text-xs font-bold uppercase tracking-wider"
-                  style={{ color: "var(--color-success)" }}
-                >
-                  Active Production Champion
+                <span className="text-xs font-bold uppercase tracking-wider text-white/80">
+                  Currently in Production
                 </span>
-                <span
-                  className="text-xs px-2.5 py-0.5 rounded-full font-mono font-bold"
-                  style={{ background: "var(--color-success-bg)", color: "var(--color-success)" }}
-                >
+                <span className="text-xs px-2.5 py-0.5 rounded-full font-mono font-bold"
+                  style={{ background: "rgba(255,255,255,0.2)", color: "white" }}>
                   Traffic: 100%
                 </span>
               </div>
-
-              {/* Run ID chip placed in top-right with margin to prevent clipping */}
-              <div className="flex items-center gap-2 text-xs font-mono shrink-0 mr-1" style={{ color: "var(--text-muted)" }}>
+              <div className="flex items-center gap-2 text-xs font-mono shrink-0" style={{ color: "rgba(255,255,255,0.65)" }}>
                 <span>Run ID:</span>
-                <span
-                  className="font-bold px-2 py-0.5 rounded-md border"
-                  style={{ background: "var(--surface-raised)", borderColor: "var(--border-color)", color: "var(--text-primary)" }}
-                >
+                <span className="font-bold px-2 py-0.5 rounded-md" style={{ background: "rgba(255,255,255,0.15)", color: "white" }}>
                   {production.run_id}
                 </span>
               </div>
             </div>
 
-            {/* Left: Model Name & Description | Right: Stats Cards (stack vertically below xl) */}
-            <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-6">
-              {/* Left Details */}
-              <div className="flex items-start gap-4 min-w-0">
-                <div
-                  className="w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 border shadow-sm"
-                  style={{
-                    background: "var(--color-success-bg)",
-                    borderColor: "var(--color-success-border)",
-                    color: "var(--color-success)",
-                  }}
-                >
-                  <Award className="w-7 h-7" />
+            {/* Model name + description */}
+            <div className="flex items-start gap-4 mb-5">
+              <div className="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0"
+                style={{ background: "rgba(255,255,255,0.18)" }}>
+                <Award className="w-6 h-6 text-white" />
+              </div>
+              <div>
+                <div className="flex items-center gap-3 flex-wrap">
+                  <h2 className="text-2xl font-bold tracking-tight font-mono text-white">
+                    {production.name}
+                  </h2>
+                  <span className="text-xs font-mono px-2.5 py-1 rounded-lg font-bold"
+                    style={{ background: "rgba(255,255,255,0.22)", color: "white" }}>
+                    v{production.version}
+                  </span>
                 </div>
-                <div>
-                  <div className="flex items-center gap-3 flex-wrap">
-                    <h2
-                      className="text-2xl font-bold tracking-tight font-mono"
-                      style={{ color: "var(--text-primary)" }}
-                    >
-                      {production.name}
-                    </h2>
-                    <span
-                      className="text-xs font-mono px-2.5 py-1 rounded-lg font-bold border shadow-2xs"
-                      style={{
-                        background: "var(--accent-muted)",
-                        color: "var(--accent)",
-                        borderColor: "var(--border-color)",
-                      }}
-                    >
-                      v{production.version}
+                <p className="text-sm mt-1 leading-relaxed" style={{ color: "rgba(255,255,255,0.72)" }}>
+                  {production.description}
+                </p>
+              </div>
+            </div>
+
+            {/* Translucent footer strip — metrics */}
+            <div className="mt-auto -mx-7 -mb-7 px-7 py-4 flex items-center gap-6"
+              style={{ background: "rgba(255,255,255,0.14)", borderTop: "1px solid rgba(255,255,255,0.12)" }}>
+              {[
+                { label: "ROC-AUC", val: production.metrics.roc_auc.toFixed(3), metric: "auc" as const, value: production.metrics.roc_auc },
+                { label: "Gini Index", val: production.metrics.gini.toFixed(3), metric: "gini" as const, value: production.metrics.gini },
+                { label: "ECE Calibration", val: production.metrics.ece.toFixed(3), metric: "ece" as const, value: production.metrics.ece },
+              ].map(({ label, val, metric, value }, i) => {
+                const status = getMetricStatus(metric, value);
+                const isGood = status === "pass" || status === "neutral";
+                return (
+                  <div key={label} className={`flex flex-col ${i > 0 ? "pl-6 border-l border-white/20" : ""}`}>
+                    <span className="text-[10px] uppercase font-bold tracking-wider mb-1" style={{ color: "rgba(255,255,255,0.65)" }}>
+                      {label}
+                    </span>
+                    <span className="text-2xl font-bold font-mono tabular-nums"
+                      style={{ color: isGood ? "white" : "#fca5a5" }}>
+                      {val}
                     </span>
                   </div>
-                  <p className="text-sm mt-1.5 max-w-xl leading-relaxed" style={{ color: "var(--text-secondary)" }}>
-                    {production.description}
-                  </p>
-                </div>
-              </div>
-
-              {/* Right: Evenly spaced stats tiles — colored via getMetricStatus */}
-              <div
-                className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-2xl border flex-shrink-0"
-                style={{
-                  background: "var(--surface-raised)",
-                  borderColor: "var(--border-color)",
-                }}
-              >
-                {[
-                  { label: "ROC-AUC", val: production.metrics.roc_auc.toFixed(3), sub: "+3.2% vs v6", metric: "auc" as const, value: production.metrics.roc_auc },
-                  { label: "Gini Index", val: production.metrics.gini.toFixed(3), sub: "High Discrim.", metric: "gini" as const, value: production.metrics.gini },
-                  { label: "ECE Calibration", val: production.metrics.ece.toFixed(3), sub: "Reliable Prob.", metric: "ece" as const, value: production.metrics.ece },
-                ].map(({ label, val, sub, metric, value }) => {
-                  const status = getMetricStatus(metric, value);
-                  const sc = getStatusColor(status);
-                  return (
-                  <div key={label} className="text-center px-4 py-2 min-w-[100px]">
-                    <p className="text-[10px] uppercase font-bold tracking-wider mb-1" style={{ color: "var(--text-muted)" }}>
-                      {label}
-                    </p>
-                    <p className="text-2xl font-bold font-mono" style={{ color: sc.color }}>
-                      {val}
-                    </p>
-                    <p className="text-[10px] font-mono mt-1 font-medium" style={{ color: sc.color }}>
-                      {sub}
-                    </p>
-                  </div>
-                  );
-                })}
-              </div>
+                );
+              })}
             </div>
           </div>
         </motion.div>
