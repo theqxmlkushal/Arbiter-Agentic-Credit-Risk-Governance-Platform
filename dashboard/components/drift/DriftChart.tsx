@@ -56,10 +56,10 @@ function CustomTooltip({
 }
 
 export function DriftChart({ snapshots }: { snapshots: DriftSnapshot[] }) {
-  // Reverse the array at render time only (don't mutate source data) so axis reads left to right, oldest to newest
+  // Sort a copy for an ascending display without mutating the source snapshots.
   const chartData = useMemo(
     () =>
-      [...snapshots].reverse().map((s) => ({
+      [...snapshots].sort((a, b) => new Date(a.created_at).getTime() - new Date(b.created_at).getTime()).map((s) => ({
         date: new Date(s.created_at).toLocaleDateString("en-US", {
           month: "short",
           day: "numeric",
@@ -82,11 +82,11 @@ export function DriftChart({ snapshots }: { snapshots: DriftSnapshot[] }) {
   return (
     <div className="w-full h-[320px]">
       <ResponsiveContainer width="100%" height="100%">
-        <AreaChart data={chartData} margin={{ top: 15, right: 20, left: 20, bottom: 25 }}>
+        <AreaChart data={chartData} margin={{ top: 16, right: 24, left: 12, bottom: 20 }}>
           <defs>
             <linearGradient id="driftGradient" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="#f43f5e" stopOpacity={0.35} />
-              <stop offset="95%" stopColor="#f43f5e" stopOpacity={0.0} />
+              <stop offset="5%" stopColor="#2D60FF" stopOpacity={0.24} />
+              <stop offset="95%" stopColor="#2D60FF" stopOpacity={0} />
             </linearGradient>
           </defs>
           <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" vertical={false} />
@@ -105,7 +105,7 @@ export function DriftChart({ snapshots }: { snapshots: DriftSnapshot[] }) {
           />
           <YAxis
             tick={{ fontSize: 11, fill: "var(--chart-text)" }}
-            domain={[0, "auto"]}
+            domain={[0, "dataMax + 1"]}
             allowDecimals={false}
             axisLine={false}
             tickLine={false}
@@ -122,11 +122,11 @@ export function DriftChart({ snapshots }: { snapshots: DriftSnapshot[] }) {
           <Area
             type="monotone"
             dataKey="drifted"
-            stroke="#f43f5e"
+            stroke="#2D60FF"
             fill="url(#driftGradient)"
-            strokeWidth={2.5}
-            dot={{ r: 4, fill: "#f43f5e", stroke: "var(--surface)", strokeWidth: 2 }}
-            activeDot={{ r: 6, fill: "#f43f5e", stroke: "var(--surface)", strokeWidth: 2 }}
+            strokeWidth={3}
+            dot={false}
+            activeDot={{ r: 5, fill: "#2D60FF", stroke: "var(--surface-raised)", strokeWidth: 2 }}
           />
         </AreaChart>
       </ResponsiveContainer>
